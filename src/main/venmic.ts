@@ -89,7 +89,8 @@ function buildLinkData({ include, exclude }: { include?: Node[]; exclude?: Node[
         data.exclude.push({ "media.class": "Stream/Input/Audio" });
     }
 
-    if (ignoreVirtual) {
+    // On by default: our virtual call and notification outputs must not end up in the stream
+    if (ignoreVirtual ?? true) {
         data.exclude.push({ "node.virtual": "true" });
     }
 

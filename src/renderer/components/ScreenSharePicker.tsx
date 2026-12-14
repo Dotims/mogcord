@@ -240,7 +240,7 @@ function AudioSettingsModal({
                     }
                     hideBorder
                     onChange={v => (Settings.audio = { ...Settings.audio, ignoreVirtual: v })}
-                    value={Settings.audio?.ignoreVirtual ?? false}
+                    value={Settings.audio?.ignoreVirtual ?? true}
                 />
                 <FormSwitch
                     title="Ignore Devices"
@@ -685,10 +685,11 @@ function ModalComponent({
     skipPicker: boolean;
 }) {
     const [selected, setSelected] = useState<string | undefined>(skipPicker ? screens[0].id : void 0);
+    // Our defaults: sharp image and the whole system's audio, the picker does not remember them
     const [settings, setSettings] = useState<StreamSettings>({
-        contentHint: "motion",
+        contentHint: "detail",
         audio: true,
-        includeSources: "None"
+        includeSources: "Entire System"
     });
     useVesktopState().screenshareQuality ??= {
         resolution: "720",

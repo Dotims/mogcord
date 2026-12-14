@@ -1,85 +1,51 @@
-# Vesktop
+# Mogcord
 
-Vesktop is a custom Discord desktop app
+Our own copy of [Vesktop](https://github.com/Vencord/Vesktop), a Discord desktop app for Linux (Electron + Vencord), with our fixes on top.
 
-**Main features**:
+This is a separate repository, not a GitHub fork. Vesktop is GPL-3.0-or-later, so this copy is too: keep `LICENSE` and the copyright headers in the source files.
 
-- Vencord preinstalled
-- Much more lightweight and faster than the official Discord app
-- Linux Screenshare with sound & wayland
-- Much better privacy, since Discord has no access to your system
-- Global keybinds, including push to talk (see [Global Keybinds](#global-keybinds))
+## What we changed
 
-![](https://github.com/Vencord/Vesktop/assets/45497981/8608a899-96a9-4027-9725-2cb02ba189fd)
-![](https://github.com/Vencord/Vesktop/assets/45497981/8701e5de-52c4-4346-a990-719cb971642e)
+- **Screen share picker defaults.** Vesktop resets the picker on every open to "Prefer Smoothness" and no audio. Ours opens with "Prefer Clarity" and "Entire System" audio (`src/renderer/components/ScreenSharePicker.tsx`).
+- **Virtual audio outputs stay out of the stream.** "Ignore virtual devices" is on by default, so the virtual call and notification outputs from our PipeWire setup are not pulled into a screen share with system audio (`src/main/venmic.ts`, same default shown in the picker's audio settings).
+- **No upstream updates.** The built-in updater would offer Vesktop releases, and installing one would replace this build and drop our fixes. It is a no-op here (`src/main/updater.ts`). Updates come by merging upstream, see below.
+- **Upstream publishing workflows removed** (AUR, winget, vencord.dev, metainfo) together with upstream's issue and PR templates.
 
-## Installing
+The app still calls itself `vesktop` at runtime (executable, `~/.config/vesktop`, PipeWire `application.name`), so it reuses the existing login, settings, autostart entry, shortcuts and audio routing.
 
-Visit https://vesktop.dev/install
+## Build
 
-## Global Keybinds
-
-Configure them in the Vesktop settings, or from Discord's Keybinds and Voice & Video settings.
-
-- **Windows, Linux (X11)**: Bind any keys or mouse buttons in the Vesktop keybind settings
-- **macOS**: Same as above, but Vesktop needs the Accessibility permission
-- **Linux (Wayland)**: Wayland doesn't let apps listen to global input. Enable global shortcuts in the Vesktop keybind settings and assign them in your system settings. This requires a desktop that supports the GlobalShortcuts portal, like GNOME or KDE
-
-You can also trigger actions from other programs, for example your compositor's keybinds:
+Node 22+, pnpm 11+.
 
 ```sh
-vesktop --run-shortcut toggleMute
-# Append :down or :up to only press or release, e.g. for push to talk
-vesktop --run-shortcut pushToTalk:down
-vesktop --run-shortcut pushToTalk:up
+pnpm install --frozen-lockfile
+pnpm build                                              # dist/js
+pnpm exec electron-builder --linux dir --publish never  # dist/linux-unpacked/vesktop
+pnpm test                                               # lint, format check, types
 ```
 
-For lower latency, send the same commands as lines to the socket at `$XDG_RUNTIME_DIR/vesktop.sock`:
+`--linux AppImage` or `tar.gz` instead of `dir` gives a single file.
+
+## Install on Arch
+
+`packaging/arch` builds a pacman package from `dist/linux-unpacked`. It installs to the same paths as `vesktop-bin` (`/opt/vesktop`, `/usr/bin/vesktop`, `vesktop.desktop`), so it replaces it in place.
 
 ```sh
-echo "run-shortcut pushToTalk:down" | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vesktop.sock
+cd packaging/arch && makepkg -f
+sudo pacman -R vesktop-bin            # if installed
+sudo pacman -U mogcord-*.pkg.tar.zst
 ```
 
-Run `vesktop --help` to see all actions.
+Back to upstream: `sudo pacman -R mogcord`, then install `vesktop-bin` from the AUR.
 
-## Building from Source
+## Updating from upstream
 
-You need to have the following dependencies installed:
-
-- [Git](https://git-scm.com/downloads)
-- [Node.js](https://nodejs.org/en/download)
-- pnpm: `npm install --global pnpm`
-
-Packaging will create builds in the dist/ folder
+`main` mirrors upstream Vesktop; our work lives on branches, `feature/our-fixes` is the default branch on GitHub.
 
 ```sh
-git clone https://github.com/Vencord/Vesktop
-cd Vesktop
-
-# Install Dependencies
-pnpm i
-
-# Either run it without packaging
-pnpm start
-
-# Or package (will build packages for your OS)
-pnpm package
-
-# Or only build the Linux Pacman package
-pnpm package --linux pacman
-
-# Or package to a directory only
-pnpm package:dir
+git fetch upstream
+git switch main && git merge --ff-only upstream/main
+git switch feature/our-fixes && git merge main
 ```
 
-## Building LibVesktop from Source
-
-This is a small C++ helper library Vesktop uses on Linux to emit D-Bus events. By default, prebuilt binaries for x64 and arm64 are used.
-
-If you want to build it from source:
-
-1. Install build dependencies:
-    - Debian/Ubuntu: `apt install build-essential python3 curl pkg-config libglib2.0-dev`
-    - Fedora: `dnf install @c-development @development-tools python3 curl pkgconf-pkg-config glib2-devel`
-2. Run `pnpm buildLibVesktop`
-3. From now on, building Vesktop will use your own build
+The `upstream` remote has push disabled, so nothing can be sent to Vesktop by accident. On conflicts keep our side in the files listed above.

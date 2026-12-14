@@ -92,6 +92,8 @@ export const enum IpcCommands {
     RPC_GAME = "rpc:game",
     RPC_RESET = "rpc:reset",
 
+    CLAUDE_CODE_ACTIVITY = "claudeCode:activity",
+
     NAVIGATE = "navigate",
     NAVIGATE_SETTINGS = "navigate:settings",
 

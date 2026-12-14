@@ -8,6 +8,7 @@ import "./cli";
 import "./updater";
 import "./ipc";
 import "./rpc";
+import "./claudeCode";
 import "./userAssets";
 import "./vesktopProtocol";
 import { app, BrowserWindow, nativeTheme } from "electron";

@@ -146,6 +146,12 @@ const SettingsOptions: Record<string, Array<BooleanSetting | SettingsComponent>>
             title: "Rich Presence",
             description: "Lets games and apps connect to Vesktop for Rich Presence and game detection"
         },
+        {
+            key: "claudeCodeActivity",
+            title: "Claude Code activity",
+            description:
+                "Always shows Competing in Claude Code with your main model, agents working now and started today, tokens used today and their API price, lines of code changed today, logo and link buttons. The timer pauses while Mogcord is closed"
+        },
 
         {
             key: "openLinksWithElectron",

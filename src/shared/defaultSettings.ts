@@ -25,6 +25,7 @@ export const DefaultVesktopSettings: Settings = {
     disableSmoothScroll: false,
     enableTaskbarFlashing: false,
     arRPC: true,
+    claudeCodeActivity: true,
     openLinksWithElectron: false,
     autoStartMinimized: false,
     splashPixelated: false,

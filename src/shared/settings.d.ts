@@ -29,6 +29,7 @@ export interface Settings {
     hardwareVideoAcceleration: boolean;
     hardwareVideoEncoding: boolean;
     arRPC: boolean;
+    claudeCodeActivity: boolean;
     appBadge: boolean;
     enableTaskbarFlashing: boolean;
     disableMinSize: boolean;
@@ -72,6 +73,9 @@ export interface State {
 
     steamOSLayoutVersion?: number;
     linuxAutoStartEnabled?: boolean;
+
+    // Time on the Claude Code activity timer; it pauses while the app is closed
+    claudeCodeElapsed?: number;
 
     vencordDir?: string;
 

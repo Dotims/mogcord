@@ -2,7 +2,7 @@
 # Build the app first: pnpm build && pnpm exec electron-builder --linux dir --publish never
 pkgname=mogcord
 pkgver=1.7.2
-pkgrel=1
+pkgrel=10
 pkgdesc="Mogcord, our own build of Vesktop with our fixes"
 arch=(x86_64)
 url="https://github.com/Dotims/mogcord"

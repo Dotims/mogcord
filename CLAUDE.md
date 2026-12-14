@@ -20,7 +20,8 @@ Our own copy of Vesktop (Discord desktop app, Electron + Vencord) with our fixes
 ## State (14.12.2026)
 
 - Based on upstream `main` 5a88ee7 (v1.7.2 + 2 fixes). Public repo github.com/Dotims/mogcord, default branch `feature/our-fixes`; `main` is the upstream mirror.
-- Installed on Radek's PC since 14.12 as the pacman package `mogcord` 1.7.2-1 (`packaging/arch`), which replaced `vesktop-bin` 1.7.0 and `vesktop-bin-debug`. The old binary patch hook (`/etc/pacman.d/hooks/vesktop-picker-defaults.hook`) stays: it only fires for `vesktop-bin`, so it matters only after a rollback.
+- Installed on Radek's PC since 14.12 as the pacman package `mogcord` (1.7.2-10 since 04:02) (`packaging/arch`), which replaced `vesktop-bin` 1.7.0 and `vesktop-bin-debug`. The old binary patch hook (`/etc/pacman.d/hooks/vesktop-picker-defaults.hook`) stays: it only fires for `vesktop-bin`, so it matters only after a rollback.
 - Starting it from a non-session shell needs the desktop session's environment, e.g. from `/proc/$(pgrep -x xfce4-panel)/environ` loaded with `mapfile -d ''` into `env -i`, then `systemd-run --user --scope -- /usr/bin/vesktop --start-minimized`.
 - Screen share with our defaults not tested yet in a real call.
+- `feature/claude-code-activity` (on top of `feature/our-fixes`, pushed 14.12, not merged into it yet): permanent "Competing in Claude Code" activity (README has the details). His wishes: never disappears, timer resumes where it stopped instead of resetting, set to 47 hours on 14.12 01:46, logo click opens his GitHub, party 1 of 3, no streaming status. His profile shows the timer in hours (49:07:21 on 14.12). Discord is not logged in in claude-browser, so no own Discord application was created.
 - Not yet: in-app name (windows still say Vesktop, about 44 strings).

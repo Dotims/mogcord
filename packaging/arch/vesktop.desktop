@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Mogcord
+GenericName=Internet Messenger
+Comment=Discord with Vencord, our own build
+Exec=/usr/bin/vesktop %U
+Terminal=false
+Type=Application
+Icon=vesktop
+StartupWMClass=vesktop
+Categories=Network;InstantMessaging;Chat;
+Keywords=discord;vencord;vesktop;mogcord;chat;
+MimeType=x-scheme-handler/discord;

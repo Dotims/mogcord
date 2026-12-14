@@ -1,0 +1,23 @@
+# Installs this repo's build in place of vesktop-bin, at the same paths, so autostart, keybinds and audio routing keep working.
+# Build the app first: pnpm build && pnpm exec electron-builder --linux dir --publish never
+pkgname=mogcord
+pkgver=1.7.2
+pkgrel=1
+pkgdesc="Mogcord, our own build of Vesktop with our fixes"
+arch=(x86_64)
+url="https://github.com/Dotims/mogcord"
+license=('GPL-3.0-or-later')
+depends=(alsa-lib gtk3 nss)
+optdepends=('libnotify: notifications' 'xdg-utils: opening links')
+provides=("vesktop=$pkgver" "vencord-desktop=$pkgver")
+conflicts=(vesktop vesktop-bin vencord-desktop)
+options=(!strip !debug)
+
+package() {
+    local root="$startdir/../.."
+    install -d "$pkgdir/opt/vesktop"
+    cp -a "$root/dist/linux-unpacked/." "$pkgdir/opt/vesktop/"
+    install -Dm755 "$startdir/vesktop.sh" "$pkgdir/usr/bin/vesktop"
+    install -Dm644 "$startdir/vesktop.desktop" "$pkgdir/usr/share/applications/vesktop.desktop"
+    install -Dm644 "$root/build/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/vesktop.svg"
+}

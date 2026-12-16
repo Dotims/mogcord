@@ -226,15 +226,6 @@ function formatAgents(count: number) {
     return `${count} ${word}`;
 }
 
-// claude-opus-5-5 -> Opus 5.5
-function modelName(id: string) {
-    const match = id.match(/(opus|sonnet|haiku|fable)-(\d+)(?:-(\d{1,2}))?(?!\d)/);
-    if (!match) return "Claude";
-
-    const [, family, major, minor] = match;
-    return `${family[0].toUpperCase()}${family.slice(1)} ${major}${minor ? "." + minor : ""}`;
-}
-
 function formatTokens(count: number) {
     const format = (value: number, unit: string) =>
         `${value.toLocaleString("pl-PL", { maximumFractionDigits: 1 })} ${unit}`;
@@ -277,11 +268,10 @@ async function push() {
         await updateUsage().catch(e => console.error("[Claude Code activity] usage", e));
 
         const total = [...tokensByModel.values()].reduce((sum, tokens) => sum + tokens, 0);
-        const topModel = [...tokensByModel].sort((a, b) => b[1] - a[1])[0]?.[0];
 
         activity = {
             since,
-            details: `Model: ${topModel ? modelName(topModel) : "Claude"} – ${formatAgents(agentsNow)} teraz`,
+            details: `Claude Code – ${formatAgents(agentsNow)} teraz`,
             state: `${formatTokens(total)} tokenów (${formatDollars(costToday)}) – ${formatAgents(agentsToday)} dziś`,
             lines: formatLines()
         };
